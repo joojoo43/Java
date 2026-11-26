@@ -1,17 +1,20 @@
 package model;
+import main.Engine;
 
 public class OO01_vehicle {
 	
-	private  String make;
-	private  String model;
+	private final String make;
+	private final String model;
 	private double speedInKmh;
+	private  final Engine engine;
 	private static int numberOfVehicles;
 	
 
-	public OO01_vehicle(String make, String model) {
+	public OO01_vehicle(String make, String model, Engine engine) {
 		this.make = make;
 		this.model = model;
 		OO01_vehicle.numberOfVehicles++;
+		this.engine = engine;
 	}
 	
 	public String getModel() {
@@ -19,6 +22,10 @@ public class OO01_vehicle {
 	}
 	public String getMake() {
 		return make;
+	}
+	
+	public Engine getEngine() {
+		return engine;
 	}
 	
 	public double getSpeedInKmh() {
@@ -41,6 +48,6 @@ public class OO01_vehicle {
 	}
 	
 	public String toString() {
-		return make + " " + model;
+		return make + " " + model + " " + engine;
 	}
 }
