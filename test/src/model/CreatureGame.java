@@ -1,5 +1,4 @@
 package model;
-import model.Creature;
 public class CreatureGame {
 
 private final Creature creature1;

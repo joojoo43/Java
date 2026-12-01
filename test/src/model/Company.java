@@ -1,6 +1,5 @@
 package model;
 import java.util.ArrayList;
-import model.Employee;
 public class Company {
 
 	 private final String name;

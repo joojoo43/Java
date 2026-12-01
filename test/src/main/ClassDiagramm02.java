@@ -10,7 +10,7 @@ public class ClassDiagramm02 {
 	ArrayList<Player> players = new ArrayList<>();
 	
 	players.add(new Player("Jessi"));
-	players.add(new Player("Mama"));
+	players.add(new Player("Johanna"));
 	
 	DiceGame diceGame = new DiceGame(players);
 	

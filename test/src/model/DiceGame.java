@@ -1,7 +1,6 @@
 package model;
 import java.util.ArrayList;
 import java.util.Scanner;
-import model.Dice;
 
 public class DiceGame {
 
