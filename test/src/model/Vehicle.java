@@ -1,19 +1,19 @@
 package model;
 import main.Engine;
 
-public class OO01_vehicle {
+public abstract class Vehicle {
 	
 	private final String make;
 	private final String model;
-	private double speedInKmh;
+	protected double speedInKmh;
 	private  final Engine engine;
 	private static int numberOfVehicles;
 	
 
-	public OO01_vehicle(String make, String model, Engine engine) {
+	public Vehicle(String make, String model, Engine engine) {
 		this.make = make;
 		this.model = model;
-		OO01_vehicle.numberOfVehicles++;
+		Vehicle.numberOfVehicles++;
 		this.engine = engine;
 	}
 	
@@ -33,21 +33,19 @@ public class OO01_vehicle {
 	}
 	
 	public static int getNumberOfVehicles() {
-		return OO01_vehicle.numberOfVehicles;
+		return Vehicle.numberOfVehicles;
 	}
 	
-	public void accelerate(int valueInKmh) {
+	public final void accelerate(int valueInKmh) {
 		speedInKmh += valueInKmh;
 		System.out.println(toString() + " beschleunigt auf " + speedInKmh + " km/h");
 		
 	}
 	
-	public void brake(int valueInKmh) {
+	public final void brake(int valueInKmh) {
 		speedInKmh = valueInKmh;
 		System.out.println(toString() + " bremst auf " + speedInKmh + "km/h ab");
 	}
 	
-	public String toString() {
-		return make + " " + model + " " + engine;
-	}
+	public abstract String toString();
 }

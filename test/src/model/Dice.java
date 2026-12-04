@@ -5,7 +5,7 @@ public class Dice {
 	Random random = new Random();
 	
 	private int id;
-	private int value;
+	protected int value;
 	
 	public Dice(int id) {
 		this.id = id;

@@ -1,24 +1,39 @@
 package main;
-import model.OO01_vehicle;
+import model.TravelAgency;
+import model.Vehicle;
+
+import model.Car;
+import model.Truck;
+import model.Rental;
 public class OO01 {
 	
 	public static void main(String[] args) {
+		TravelAgency travelAgency = new TravelAgency("Reisebüro Schmidt");
 		
-	System.out.println("Anzahl Fahrzeuge: " + OO01_vehicle.getNumberOfVehicles());
+	//System.out.println("Anzahl Fahrzeuge: " + Vehicle.getNumberOfVehicles());
 		
 		
-	OO01_vehicle vehicle = new OO01_vehicle("Porsche", "991", Engine.ELECTRO);
-	OO01_vehicle vehicle1 = new OO01_vehicle("Porsche", "991", Engine.DIESEL);
-	OO01_vehicle vehicle2 = new OO01_vehicle("Man", "TGX", Engine.GAS);
-	OO01_vehicle vehicle3 = new OO01_vehicle("Opel", "Zafira Life", Engine.GAS);
-		
-	System.out.println(vehicle.toString());
-	System.out.println(vehicle1.toString());
-	System.out.println(vehicle2.toString());
-	System.out.println(vehicle3.toString());
+	Car car1 = new Car("Porsche", "991", Engine.DIESEL, 4);
+	Car car2 = new Car("Porsche", "991", Engine.DIESEL, 6);
+	Truck truck1= new Truck("Man", "TGX", Engine.GAS, 23);
+	
+    Rental rental = new Rental("Fahrzeugvermietung Ravensburg");
+    travelAgency.addPartner(rental);
+ 
+    rental.addAllVehicles(car1, car2, truck1);
+	//rental.transformAllTrucks();
+
+	System.out.println(travelAgency.toString());
 	
 	
-	System.out.println("Anzahl Fahrzeuge: " + OO01_vehicle.getNumberOfVehicles());
+	//System.out.print(rental.toString());
+	
+	
+//	System.out.println("Anzahl Fahrzeuge: " + Vehicle.getNumberOfVehicles());
+//	car1.accelerate(50);
+//	truck1.transform();
+//	car1.doATurboBoost();
+//	truck1.transform();
 	
 	}
 

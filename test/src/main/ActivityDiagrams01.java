@@ -42,13 +42,13 @@ public class ActivityDiagrams01 {
 		
 		if(tipp1 < randomNumber) {
 			System.out.println("Die gesuchte Zahl ist größer");
-			return false;
+			return true;
 		}else if(tipp1 > randomNumber) {
 			System.out.println(" Die gesuchte Zahl ist kleiner");
-			return false;
+			return true;
 		}else {
 			System.out.println("Richtig, das war die gesuchte Zahl");
-			return true; 
+			return false; 
 		}
 	}
 }

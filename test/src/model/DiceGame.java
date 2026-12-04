@@ -43,13 +43,37 @@ public class DiceGame {
 		
 		}
 		private void move(Player player) {
+		
+			
+			System.out.println(player.getName() + " hat aktuell " + player.getScore() + " Punkte");
+			if(player.getSpecialAvailable()) {
+			System.out.println(player.getName() + " möchtest du einmalig Spezialwürfel verwenden (true, false)?:");
+			boolean specialwurf = scanner.nextBoolean();
+			if(specialwurf) {
+				System.out.println(player.getName() + " welche Spezialwürfe möchtest Du verwenden 1=(4-5-6Würfel, 2=1-2-3-Würfel)? :");
+				int zahl = scanner.nextInt();
+				if(zahl == 1) {
+					dices.add(new HighValueDice(4));
+					dices.add(new HighValueDice(5));
+					dices.add(new HighValueDice(6));
+				}else {
+					dices.add(new LowValueDice(7));
+					dices.add(new LowValueDice(8));
+					dices.add(new LowValueDice(9));
+				}
+				player.setSpecialAvailable(false);
+			
+			}else {
+				dices.add(new Dice(1));
+				dices.add(new Dice(2));
+				dices.add(new Dice(3));
+			}
+		}else {
 			dices.add(new Dice(1));
 			dices.add(new Dice(2));
 			dices.add(new Dice(3));
-			
-			System.out.print(player.getName() + " hat aktuell " + player.getScore() + " Punkte");
-			System.out.print(player.getName() + " , möchtest Du würfeln (true, false)?: ");
-			
+		}
+		System.out.print(player.getName() + ", möchtest Due wuerfeln (true, false)?: ");
 			if (scanner.nextBoolean()) {
 				diceCup.rollTheDices(dices);
 				int score = 0;
